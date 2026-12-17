@@ -12,7 +12,6 @@ class $modify(AIDecoEditorUI, EditorUI) {
     bool init(LevelEditorLayer* editorLayer) {
         if (!EditorUI::init(editorLayer)) return false;
 
-        // Nút bấm nhỏ gọn, dễ thao tác trên cả Android và PC
         auto btnSprite = CircleButtonSprite::createWithSpriteFrameName(
             "GJ_starBtn_001.png", 1.f, CircleBaseColor::Green, CircleBaseSize::Small
         );
@@ -59,25 +58,21 @@ class $modify(AIDecoEditorUI, EditorUI) {
             return;
         }
 
-        // Gom thông tin tọa độ các block đã chọn
         std::string layoutData = "";
         for (auto obj : CCArrayExt<GameObject*>(selected)) {
-            layoutData += fmt::format(
-                "ID:{} X:{:.1f} Y:{:.1f}\n",
-                obj->m_objectID, obj->getPositionX(), obj->getPositionY()
-            );
+            layoutData += "ID:" + std::to_string(obj->m_objectID) +
+                          " X:" + std::to_string(static_cast<int>(obj->getPositionX())) +
+                          " Y:" + std::to_string(static_cast<int>(obj->getPositionY())) + "\n";
         }
 
-        std::string prompt = fmt::format(
+        std::string prompt =
             "You are an expert Geometry Dash 2.2 level decorator.\n"
-            "Style: {}.\n"
-            "Layout blocks:\n{}"
+            "Style: " + style + ".\n"
+            "Layout blocks:\n" + layoutData +
             "Return ONLY a raw Geometry Dash object string separated by semicolons (;).\n"
             "Format per object: 1,<id>,2,<x>,3,<y>,24,<zLayer>,25,<zOrder>\n"
             "Use IDs: 211 (white solid fill), 503/504/505 (glow), 1705/1706 (line details).\n"
-            "No markdown, no backticks, no explanation.",
-            style, layoutData
-        );
+            "No markdown, no backticks, no explanation.";
 
         std::string url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
 
