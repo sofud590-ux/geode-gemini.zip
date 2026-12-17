@@ -1,0 +1,16 @@
+==================================================
+HƯỚNG DẪN TẠO FILE .GEODE BẰNG GITHUB (KHÔNG CẦN PC)
+==================================================
+
+1. Tạo 1 repository mới trên GitHub (ví dụ: gd-ai-autodeco).
+2. Giải nén file .zip này trên điện thoại (bằng ZArchiver).
+3. Đổi tên các file sau (bỏ đuôi .txt ở cuối) khi up lên GitHub:
+   - mod.json.txt               -->  mod.json
+   - CMakeLists.txt             -->  giữ nguyên CMakeLists.txt
+   - src_main.cpp.txt           -->  src/main.cpp  (đặt trong thư mục src)
+   - github_workflow_build.yml.txt --> .github/workflows/build.yml
+
+4. Lên GitHub chọn tab "Actions" -> Bấm "Run workflow".
+5. Đợi khoảng 2-3 phút để GitHub tự động biên dịch.
+6. Khi hiện dấu tích xanh, bấm vào để tải file .geode (chọn Android64 hoặc Android32 tùy máy).
+7. Bỏ file .geode vào thư mục cài mod của Geode Launcher -> Mở game -> Vào Mod Settings -> Dán Gemini API Key là dùng được!

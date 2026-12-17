@@ -1,0 +1,28 @@
+{
+  "geode": "3.8.0",
+  "gd": {
+    "win": "2.206",
+    "android": "2.206",
+    "mac": "2.206",
+    "ios": "2.206"
+  },
+  "id": "mtganomc.ai-autodeco",
+  "name": "AI Auto Deco",
+  "version": "v1.0.0",
+  "developer": "mtganomc",
+  "description": "Tự động trang trí (Auto Deco) level trong Editor bằng Gemini AI API.",
+  "settings": {
+    "gemini-api-key": {
+      "name": "Gemini API Key",
+      "description": "Dán API Key lấy từ Google AI Studio vào đây",
+      "type": "string",
+      "default": "YOUR_API_KEY"
+    },
+    "deco-style": {
+      "name": "Phong cách Deco",
+      "description": "Ví dụ: Neon, Glow, Cyberpunk, Modern, Core",
+      "type": "string",
+      "default": "Neon Glow"
+    }
+  }
+}
