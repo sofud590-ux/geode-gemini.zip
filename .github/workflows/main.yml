@@ -7,7 +7,22 @@ on:
 
 jobs:
   build:
-    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
-    with:
-      target: '["Windows", "Android32", "Android64"]'
-      
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: Android64
+          - os: ubuntu-latest
+            target: Android32
+          - os: windows-latest
+            target: Win64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build with Geode Action
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: ${{ matrix.target }}
+          
