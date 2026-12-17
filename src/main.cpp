@@ -1,6 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorUI.hpp>
 #include <Geode/utils/web.hpp>
+#include <string>
 
 using namespace geode::prelude;
 
@@ -70,59 +71,4 @@ class $modify(AIDecoEditorUI, EditorUI) {
             "Style: " + style + ".\n"
             "Layout blocks:\n" + layoutData +
             "Return ONLY a raw Geometry Dash object string separated by semicolons (;).\n"
-            "Format per object: 1,<id>,2,<x>,3,<y>,24,<zLayer>,25,<zOrder>\n"
-            "Use IDs: 211 (white solid fill), 503/504/505 (glow), 1705/1706 (line details).\n"
-            "No markdown, no backticks, no explanation.";
-
-        std::string url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
-
-        matjson::Value body = matjson::makeObject({
-            {"contents", matjson::makeArray({
-                matjson::makeObject({
-                    {"parts", matjson::makeArray({
-                        matjson::makeObject({{"text", prompt}})
-                    })}
-                })
-            })}
-        });
-
-        auto req = web::WebRequest();
-        req.bodyJSON(body);
-        req.header("Content-Type", "application/json");
-
-        Notification::create("Đang nhờ AI trang trí...", NotificationIcon::Loading)->show();
-
-        m_fields->m_listener.bind([this](web::WebTask::Event* e) {
-            if (auto res = e->getValue()) {
-                if (!res->ok()) {
-                    Notification::create("Lỗi gọi AI API (kiểm tra Key/Mạng)!", NotificationIcon::Error)->show();
-                    return;
-                }
-
-                auto json = res->json();
-                if (!json.isOk()) {
-                    Notification::create("Phản hồi API không hợp lệ!", NotificationIcon::Error)->show();
-                    return;
-                }
-
-                auto text = json.unwrap()["candidates"][0]["content"]["parts"][0]["text"].asString();
-                if (!text.isOk()) {
-                    Notification::create("Không đọc được chuỗi deco từ AI!", NotificationIcon::Error)->show();
-                    return;
-                }
-
-                std::string gdString = text.unwrap();
-                auto objs = m_editorLayer->createObjectsFromString(gdString, true, true);
-                if (objs && objs->count() > 0) {
-                    this->selectObjects(objs, true);
-                    this->updateButtons();
-                    Notification::create("AI Deco thành công!", NotificationIcon::Success)->show();
-                } else {
-                    FLAlertLayer::create("AI Deco", "AI trả về sai định dạng GD string.", "OK")->show();
-                }
-            }
-        });
-
-        m_fields->m_listener.setFilter(req.post(url));
-    }
-};
+            "Format per object: 1,<id>,2,<x>,3,<y>,24,<zLayer>,2
