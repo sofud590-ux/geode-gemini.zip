@@ -10,6 +10,10 @@ jobs:
     strategy:
       matrix:
         include:
+          - os: ubuntu-latest
+            target: Android64
+          - os: ubuntu-latest
+            target: Android32
           - os: windows-latest
             target: Win64
     runs-on: ${{ matrix.os }}
